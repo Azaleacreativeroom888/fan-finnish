@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>小説翻訳 – Pohjoinen Manga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── STRIPE BAR ── */
+    .stripe-bar {
+      height: 14px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--sky)       0px,  var(--sky)       28px,
+        var(--midnight)  28px, var(--midnight)   56px,
+        var(--sky-light) 56px, var(--sky-light)  84px,
+        var(--sky-deep)  84px, var(--sky-deep)  112px
+      );
+    }
+
+    /* ── CONTAINER ── */
+    .container {
+      max-width: 760px;
+      margin: 3rem auto 5rem;
+      padding: 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.6rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: .4rem;
+      color: var(--sky-deep);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color .2s;
+    }
+    .back-link:hover { border-color: var(--sky); }
+
+    /* ── 本のリンクカード ── */
+    .book-link {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      background: #fff;
+      border: 3px solid var(--midnight);
+      border-radius: 12px;
+      box-shadow: 5px 5px 0 var(--sky-light);
+      padding: 1.1rem 1.4rem;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+      overflow: hidden;
+      transition: transform .18s, box-shadow .18s;
+      animation: fadeUp .4s ease both;
+    }
+    .book-link::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 6px;
+      background: var(--sky);
+    }
+    .book-link:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 7px 7px 0 var(--sky);
+    }
+    .book-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sky-pale);
+      border: 2px solid var(--sky-light);
+      border-radius: 10px;
+    }
+    .book-info { flex: 1; }
+    .book-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--midnight);
+      letter-spacing: .5px;
+      line-height: 1.4;
+    }
+    .book-sub {
+      font-size: .8rem;
+      font-style: italic;
+      color: var(--sky-deep);
+      margin-top: 3px;
+      font-weight: 700;
+    }
+    .book-arrow {
+      font-size: 1.2rem;
+      color: var(--sky-deep);
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+    .book-link:hover .book-arrow { transform: translateX(3px); }
+
+    /* ── NOVEL CARD（各本のページ用・コピペして使えるスタイル）── */
+    .novel-card {
+      background: #fff;
+      border: 3px solid var(--midnight);
+      border-radius: 12px;
+      box-shadow: 5px 5px 0 var(--sky-light);
+      overflow: hidden;
+      transition: transform .18s, box-shadow .18s;
+      animation: fadeUp .4s ease both;
+    }
+    .novel-card:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--sky); }
+    .novel-date {
+      background: var(--sky);
+      border-bottom: 3px solid var(--midnight);
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .novel-date .date {
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--midnight);
+    }
+    .novel-date .source {
+      font-size: .72rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      background: var(--midnight);
+      color: var(--sky-light);
+      padding: 3px 10px;
+      border-radius: 4px;
+    }
+    .novel-original {
+      padding: 1.1rem 1.6rem;
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--text);
+      border-bottom: 1px solid var(--sky-pale);
+      font-style: italic;
+    }
+    .novel-ja {
+      padding: 1rem 1.6rem;
+      font-size: .97rem;
+      line-height: 1.75;
+      color: var(--midnight);
+      background: var(--sky-pale);
+    }
+    .novel-note {
+      padding: 1rem 1.6rem;
+      font-size: .88rem;
+      line-height: 1.8;
+      color: var(--text);
+      border-top: 2px dashed var(--sky-light);
+    }
+    .novel-note::before { content: '📝 '; }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .section-divider span {
+      font-size: 1rem;
+      color: var(--sky-deep);
+      opacity: .6;
+    }
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--sky-deep) 0, var(--sky-deep) 6px,
+        transparent 6px, transparent 12px
+      );
+      opacity: .3;
+    }
+
+    @media (max-width: 580px) {
+      .container { padding: 0 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Pohjoinen <span>Manga</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Etusivu</a></li>
+      <li><a href="translation.html" class="active">Käännökset</a></li>
+      <li><a href="blog.html">Blogi</a></li>
+      <li><a href="gallery.html">Galleria</a></li>
+      <li><a href="contact.html">Yhteystiedot</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="stripe-bar"></div>
+
+<div class="page-hero">
+  <h1>📖 小説<span>翻訳</span></h1>
+  <p>Romaanien käännökset — 原文 · 日本語訳 · 解説</p>
+</div>
+
+<div class="stripe-bar"></div>
+
+<div class="container">
+
+  <a class="back-link" href="translation.html">← Käännökset に戻る</a>
+
+  <!-- 本のリンクカード（サンプル） -->
+  <a class="book-link" href="seitsemanveljesta.html">
+    <div class="book-icon">📗</div>
+    <div class="book-info">
+      <div class="book-title">Seitsemän veljestä</div>
+      <div class="book-sub">Aleksis Kivi · 翻訳ノートを読む →</div>
+    </div>
+    <div class="book-arrow">→</div>
+  </a>
+
+  <div class="section-divider"><span>❄</span></div>
+
+  <!-- 本を追加するときはここにコピペ -->
+  <!--
+  <a class="book-link" href="ファイル名.html">
+    <div class="book-icon">📘</div>
+    <div class="book-info">
+      <div class="book-title">タイトル</div>
+      <div class="book-sub">翻訳ノートを読む →</div>
+    </div>
+    <div class="book-arrow">→</div>
+  </a>
+
+  <div class="section-divider"><span>❄</span></div>
+  -->
+
+  <!-- 各本のページに載せる翻訳カードの見本（このページでは使いません）
+  <div class="novel-card">
+    <div class="novel-date">
+      <span class="date">2026 · MM · DD</span>
+      <span class="source">第1章</span>
+    </div>
+    <div class="novel-original">原文をここに書く。</div>
+    <div class="novel-ja">日本語訳をここに書く。</div>
+    <div class="novel-note">解説・判断メモをここに書く。</div>
+  </div>
+  -->
+
+</div>
+
+<div class="stripe-bar"></div>
+
+<footer>
+  <div class="footer-pattern">❄ ✦ ❄ ✦ ❄</div>
+  <p>© 2026 Pohjoinen Manga · Kaikki oikeudet pidätetään</p>
+  <p style="margin-top:0.4rem;"><a href="index.html">Etusivu</a> · <a href="translation.html">Käännökset</a> · <a href="contact.html">Yhteystiedot</a></p>
+</footer>
+
+</body>
+</html>

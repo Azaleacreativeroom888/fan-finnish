@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>文法ノート – Pohjoinen Manga</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+
+    /* ── STRIPE BAR ── */
+    .stripe-bar {
+      height: 14px;
+      background-image: repeating-linear-gradient(
+        90deg,
+        var(--sky)       0px,  var(--sky)       28px,
+        var(--midnight)  28px, var(--midnight)   56px,
+        var(--sky-light) 56px, var(--sky-light)  84px,
+        var(--sky-deep)  84px, var(--sky-deep)  112px
+      );
+    }
+
+    /* ── LAYOUT（左：本文、右：目次）── */
+    .layout {
+      max-width: 1060px;
+      margin: 3rem auto 5rem;
+      padding: 0 2rem;
+      display: flex;
+      gap: 2.4rem;
+      align-items: flex-start;
+    }
+    .main-col { flex: 3; min-width: 0; }
+
+    /* ── 目次 ── */
+    .toc { flex: 1; min-width: 180px; position: sticky; top: 84px; }
+    .toc-inner {
+      background: #fff;
+      border: 2px solid var(--sky-light);
+      border-radius: 10px;
+      box-shadow: 4px 4px 0 var(--sky-light);
+      padding: 1.2rem;
+    }
+    .toc-inner h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--sky-deep);
+      margin-bottom: .8rem;
+      padding-bottom: .5rem;
+      border-bottom: 2px solid var(--sky-pale);
+    }
+    .toc-inner a {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+      color: var(--midnight);
+      text-decoration: none;
+      font-family: 'Nunito', sans-serif;
+      font-size: .88rem;
+      font-weight: 700;
+      padding: .55rem .4rem;
+      border-bottom: 1px dashed var(--sky-pale);
+      border-radius: 6px;
+      transition: background .2s, color .2s, padding-left .2s;
+    }
+    .toc-inner a:last-child { border-bottom: none; }
+    .toc-inner a::before { content: '▶'; font-size: .6rem; color: var(--sky); flex-shrink: 0; }
+    .toc-inner a:hover { background: var(--sky-pale); color: var(--sky-deep); padding-left: .7rem; }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      color: var(--sky-deep);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .9rem;
+      margin-bottom: 2rem;
+      padding: 8px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color .2s;
+    }
+    .back-link:hover { border-color: var(--sky); }
+
+    /* ── セクション ── */
+    .grammar-section { margin-bottom: 3rem; scroll-margin-top: 84px; }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      padding-bottom: .7rem;
+      border-bottom: 3px solid var(--sky);
+    }
+    .section-num {
+      background: var(--midnight);
+      color: var(--sky-light);
+      font-family: 'Playfair Display', serif;
+      font-size: .85rem;
+      font-weight: 700;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 2px 2px 0 var(--sky);
+    }
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--midnight);
+      line-height: 1.2;
+    }
+    .section-heading .section-fi {
+      font-size: .85rem;
+      color: var(--sky-deep);
+      font-style: italic;
+      display: block;
+      margin-top: 2px;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* ── ルールカード ── */
+    .rule-card {
+      background: #fff;
+      border: 3px solid var(--midnight);
+      border-radius: 12px;
+      box-shadow: 5px 5px 0 var(--sky-light);
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+    }
+    .rule-title {
+      background: var(--sky);
+      border-bottom: 3px solid var(--midnight);
+      color: var(--midnight);
+      padding: .65rem 1.2rem;
+      font-family: 'Playfair Display', serif;
+      font-size: .95rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .rule-title .tag {
+      background: var(--midnight);
+      color: var(--sky-light);
+      font-family: 'Nunito', sans-serif;
+      font-size: .65rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+    .rule-body {
+      padding: 1rem 1.2rem;
+      font-size: .9rem;
+      line-height: 1.8;
+      color: var(--text);
+    }
+    .rule-body p { margin-bottom: .6rem; }
+    .rule-body p:last-child { margin-bottom: 0; }
+
+    /* ── 活用表 ── */
+    .table-scroll { overflow-x: auto; }
+    .conj-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: .8rem 0;
+      font-size: .88rem;
+    }
+    .conj-table th {
+      background: var(--midnight);
+      color: var(--sky-light);
+      padding: 7px 12px;
+      text-align: left;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: .78rem;
+      letter-spacing: .5px;
+      white-space: nowrap;
+    }
+    .conj-table td {
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--sky-pale);
+      vertical-align: top;
+    }
+    .conj-table tr:last-child td { border-bottom: none; }
+    .conj-table tr:nth-child(even) td { background: var(--sky-pale); }
+    .conj-table .fi { font-style: italic; color: var(--sky-deep); font-weight: 700; }
+
+    /* ── 例文 ── */
+    .example {
+      background: var(--sky-pale);
+      border-left: 4px solid var(--sky);
+      border-radius: 0 6px 6px 0;
+      padding: .7rem 1rem;
+      margin: .6rem 0;
+      font-size: .9rem;
+    }
+    .example .ex-fi { font-style: italic; color: var(--midnight); font-weight: 700; }
+    .example .ex-jp { color: var(--sky-deep); font-size: .85rem; margin-top: 2px; }
+
+    /* ── ポイント ── */
+    .point {
+      background: #fff;
+      border: 2px dashed var(--sky);
+      border-radius: 8px;
+      padding: .7rem 1rem;
+      margin: .6rem 0;
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+    .point::before { content: '❄ '; color: var(--sky-deep); }
+    .rule-body em { color: var(--sky-deep); font-weight: 700; }
+
+    @media (max-width: 760px) {
+      .layout { flex-direction: column; padding: 0 1rem; }
+      .toc { position: static; width: 100%; min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html">Pohjoinen <span>Manga</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Etusivu</a></li>
+      <li><a href="translation.html" class="active">Käännökset</a></li>
+      <li><a href="blog.html">Blogi</a></li>
+      <li><a href="gallery.html">Galleria</a></li>
+      <li><a href="contact.html">Yhteystiedot</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="stripe-bar"></div>
+
+<div class="page-hero">
+  <h1>📚 文法<span>ノート</span></h1>
+  <p>Suomen kielioppi — フィンランド語文法リファレンス</p>
+</div>
+
+<div class="stripe-bar"></div>
+
+<div class="layout">
+
+  <!-- ── 本文（左）── -->
+  <div class="main-col">
+
+    <a class="back-link" href="translation.html">← Käännökset に戻る</a>
+
+    <!-- § 1 現在形 -->
+    <section class="grammar-section" id="preesens">
+      <div class="section-heading">
+        <div class="section-num">1</div>
+        <h2>現在形<span class="section-fi">Preesens</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">動詞のタイプと活用 <span class="tag">verbityypit</span></div>
+        <div class="rule-body">
+          <p>辞書に載っている形（不定詞）の語尾でタイプが分かれる。語幹に人称語尾 <em>-n, -t, （なし/母音の伸ばし）, -mme, -tte, -vat/-vät</em> をつける。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr>
+                <th>人称</th>
+                <th>puhua（話す・1型）</th>
+                <th>syödä（食べる・2型）</th>
+                <th>tulla（来る・3型）</th>
+                <th>haluta（欲しい・4型）</th>
+              </tr>
+              <tr><td>minä</td><td class="fi">puhun</td><td class="fi">syön</td><td class="fi">tulen</td><td class="fi">haluan</td></tr>
+              <tr><td>sinä</td><td class="fi">puhut</td><td class="fi">syöt</td><td class="fi">tulet</td><td class="fi">haluat</td></tr>
+              <tr><td>hän</td><td class="fi">puhuu</td><td class="fi">syö</td><td class="fi">tulee</td><td class="fi">haluaa</td></tr>
+              <tr><td>me</td><td class="fi">puhumme</td><td class="fi">syömme</td><td class="fi">tulemme</td><td class="fi">haluamme</td></tr>
+              <tr><td>te</td><td class="fi">puhutte</td><td class="fi">syötte</td><td class="fi">tulette</td><td class="fi">haluatte</td></tr>
+              <tr><td>he</td><td class="fi">puhuvat</td><td class="fi">syövät</td><td class="fi">tulevat</td><td class="fi">haluavat</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Minä puhun suomea.</div>
+            <div class="ex-jp">私はフィンランド語を話す。</div>
+          </div>
+          <div class="point">人称語尾で主語が分かるので <em>minä / sinä</em> は省略できることが多い（<em>Puhun suomea.</em>）。<em>hän</em> は「彼」も「彼女」も指し、文法上の性や冠詞はない。</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">よく使う動詞 <span class="tag">tärkeät verbit</span></div>
+        <div class="rule-body">
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr>
+                <th>人称</th>
+                <th>olla（〜である）</th>
+                <th>mennä（行く）</th>
+                <th>tehdä（する）</th>
+                <th>nähdä（見る）</th>
+              </tr>
+              <tr><td>minä</td><td class="fi">olen</td><td class="fi">menen</td><td class="fi">teen</td><td class="fi">näen</td></tr>
+              <tr><td>sinä</td><td class="fi">olet</td><td class="fi">menet</td><td class="fi">teet</td><td class="fi">näet</td></tr>
+              <tr><td>hän</td><td class="fi">on</td><td class="fi">menee</td><td class="fi">tekee</td><td class="fi">näkee</td></tr>
+              <tr><td>me</td><td class="fi">olemme</td><td class="fi">menemme</td><td class="fi">teemme</td><td class="fi">näemme</td></tr>
+              <tr><td>te</td><td class="fi">olette</td><td class="fi">menette</td><td class="fi">teette</td><td class="fi">näette</td></tr>
+              <tr><td>he</td><td class="fi">ovat</td><td class="fi">menevät</td><td class="fi">tekevät</td><td class="fi">näkevät</td></tr>
+            </table>
+          </div>
+          <div class="point"><em>tehdä, nähdä</em> は <em>teen / tekee</em> のように子音が入れ替わる（§6 の子音階程交替）。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 2 否定文 -->
+    <section class="grammar-section" id="kieltolause">
+      <div class="section-heading">
+        <div class="section-num">2</div>
+        <h2>否定文<span class="section-fi">Kieltolause</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">否定動詞 ei を活用させる <span class="tag">kieltoverbi</span></div>
+        <div class="rule-body">
+          <p>フィンランド語の否定は「否定の動詞 <em>ei</em>」を人称で活用させ、本動詞は語尾のない形（語幹）にする。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>人称</th><th>否定形</th><th>意味</th></tr>
+              <tr><td>minä</td><td class="fi">en puhu</td><td>私は話さない</td></tr>
+              <tr><td>sinä</td><td class="fi">et puhu</td><td>あなたは話さない</td></tr>
+              <tr><td>hän</td><td class="fi">ei puhu</td><td>彼（彼女）は話さない</td></tr>
+              <tr><td>me</td><td class="fi">emme puhu</td><td>私たちは話さない</td></tr>
+              <tr><td>te</td><td class="fi">ette puhu</td><td>あなたたちは話さない</td></tr>
+              <tr><td>he</td><td class="fi">eivät puhu</td><td>彼らは話さない</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">En puhu englantia.</div>
+            <div class="ex-jp">私は英語を話さない。</div>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Hän ei tule tänään.</div>
+            <div class="ex-jp">彼（彼女）は今日来ない。</div>
+          </div>
+          <div class="point">否定文では目的語が分格になる（§4）。<em>Juon kahvia.</em>（コーヒーを飲む）→ <em>En juo kahvia.</em>（コーヒーは飲まない）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 3 格変化 -->
+    <section class="grammar-section" id="sijamuodot">
+      <div class="section-heading">
+        <div class="section-num">3</div>
+        <h2>格変化<span class="section-fi">Sijamuodot</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">格語尾の一覧（例：talo = 家）<span class="tag">sijat</span></div>
+        <div class="rule-body">
+          <p>前置詞のかわりに、名詞の語尾を変えて意味を表す。格は14〜15個ある（数え方による）。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>格</th><th>語尾</th><th>主な意味</th><th>例</th></tr>
+              <tr><td>主格 nominatiivi</td><td class="fi">—</td><td>主語</td><td class="fi">talo</td></tr>
+              <tr><td>属格 genetiivi</td><td class="fi">-n</td><td>〜の</td><td class="fi">talon</td></tr>
+              <tr><td>分格 partitiivi</td><td class="fi">-a / -ä</td><td>〜を（部分・未完了）</td><td class="fi">taloa</td></tr>
+              <tr><td>内格 inessiivi</td><td class="fi">-ssa / -ssä</td><td>〜の中で</td><td class="fi">talossa</td></tr>
+              <tr><td>出格 elatiivi</td><td class="fi">-sta / -stä</td><td>〜の中から</td><td class="fi">talosta</td></tr>
+              <tr><td>入格 illatiivi</td><td class="fi">-Vn</td><td>〜の中へ</td><td class="fi">taloon</td></tr>
+              <tr><td>接格 adessiivi</td><td class="fi">-lla / -llä</td><td>〜の上で・〜のところで・〜で（手段）</td><td class="fi">talolla</td></tr>
+              <tr><td>離格 ablatiivi</td><td class="fi">-lta / -ltä</td><td>〜から（表面・そばから）</td><td class="fi">talolta</td></tr>
+              <tr><td>向格 allatiivi</td><td class="fi">-lle</td><td>〜へ・〜に（人にあげる）</td><td class="fi">talolle</td></tr>
+              <tr><td>様格 essiivi</td><td class="fi">-na / -nä</td><td>〜として</td><td class="fi">talona</td></tr>
+              <tr><td>変格 translatiivi</td><td class="fi">-ksi</td><td>〜になる・〜語に</td><td class="fi">taloksi</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Käännän mangaa suomeksi.</div>
+            <div class="ex-jp">私は漫画をフィンランド語に翻訳している。（suomi → suomeksi）</div>
+          </div>
+          <div class="point"><em>-Vn</em> の V は語幹の最後の母音を重ねる（talo → taloon, kylä → kylään）。</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">場所の言い方：内側と外側 <span class="tag">paikallissijat</span></div>
+        <div class="rule-body">
+          <p>場所を表す6つの格は「内側（中）」と「外側（表面・そば）」の2系統で、それぞれ「〜で・〜から・〜へ」が揃う。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>位置</th><th>〜で</th><th>〜から</th><th>〜へ</th></tr>
+              <tr><td>内側（中）</td><td class="fi">-ssa / -ssä</td><td class="fi">-sta / -stä</td><td class="fi">-Vn</td></tr>
+              <tr><td>外側（表面・そば）</td><td class="fi">-lla / -llä</td><td class="fi">-lta / -ltä</td><td class="fi">-lle</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Asun Japanissa. — Tulen Japanista. — Menen Helsinkiin.</div>
+            <div class="ex-jp">私は日本に住んでいる。 ― 日本から来る。 ― ヘルシンキへ行く。</div>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Kissa on laatikossa. — Kissa on pöydällä.</div>
+            <div class="ex-jp">猫は箱の中にいる。 ― 猫はテーブルの上にいる。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 4 分格 -->
+    <section class="grammar-section" id="partitiivi">
+      <div class="section-heading">
+        <div class="section-num">4</div>
+        <h2>分格<span class="section-fi">Partitiivi</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">分格を使う場面 <span class="tag">partitiivi</span></div>
+        <div class="rule-body">
+          <p>「部分的・不特定・途中」というニュアンスを表す格。目的語によく使う。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>場面</th><th>例</th></tr>
+              <tr><td>数えられない物・不特定の量</td><td><span class="fi">Juon kahvia.</span>（コーヒーを飲む）</td></tr>
+              <tr><td>進行中・未完了の動作</td><td><span class="fi">Luen kirjaa.</span>（本を読んでいる）</td></tr>
+              <tr><td>否定文</td><td><span class="fi">En juo kahvia.</span>（コーヒーは飲まない）</td></tr>
+              <tr><td>数詞（2以上）のあと</td><td><span class="fi">kaksi kissaa</span>（猫2匹）</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Luen kirjaa. — Luin kirjan.</div>
+            <div class="ex-jp">本を読んでいる（途中）。 ― 本を読んだ（最後まで）。</div>
+          </div>
+          <div class="point">動作が「完結した」ときの目的語は <em>kirjan</em> のように属格と同じ形になる。分格は「まだ途中・全部ではない」という印。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 5 過去形 -->
+    <section class="grammar-section" id="imperfekti">
+      <div class="section-heading">
+        <div class="section-num">5</div>
+        <h2>過去形・現在完了<span class="section-fi">Imperfekti ja Perfekti</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">過去形：語幹に -i- を入れる <span class="tag">imperfekti</span></div>
+        <div class="rule-body">
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr>
+                <th>人称</th>
+                <th>puhua（話す）</th>
+                <th>tulla（来る）</th>
+                <th>syödä（食べる）</th>
+                <th>olla（〜である）</th>
+              </tr>
+              <tr><td>minä</td><td class="fi">puhuin</td><td class="fi">tulin</td><td class="fi">söin</td><td class="fi">olin</td></tr>
+              <tr><td>sinä</td><td class="fi">puhuit</td><td class="fi">tulit</td><td class="fi">söit</td><td class="fi">olit</td></tr>
+              <tr><td>hän</td><td class="fi">puhui</td><td class="fi">tuli</td><td class="fi">söi</td><td class="fi">oli</td></tr>
+              <tr><td>me</td><td class="fi">puhuimme</td><td class="fi">tulimme</td><td class="fi">söimme</td><td class="fi">olimme</td></tr>
+              <tr><td>te</td><td class="fi">puhuitte</td><td class="fi">tulitte</td><td class="fi">söitte</td><td class="fi">olitte</td></tr>
+              <tr><td>he</td><td class="fi">puhuivat</td><td class="fi">tulivat</td><td class="fi">söivät</td><td class="fi">olivat</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Eilen kävin kaupassa.</div>
+            <div class="ex-jp">昨日、店に行った。</div>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Käänsin sarjakuvan suomeksi.</div>
+            <div class="ex-jp">私は漫画をフィンランド語に翻訳した。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">現在完了：olla ＋ 過去分詞 <span class="tag">perfekti</span></div>
+        <div class="rule-body">
+          <p><em>olla</em> の現在形に、動詞の過去分詞（<em>-nut / -nyt</em>）を合わせる。「〜したことがある」「〜してしまった」を表す。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>不定詞</th><th>過去分詞</th></tr>
+              <tr><td class="fi">puhua（話す）</td><td class="fi">puhunut</td></tr>
+              <tr><td class="fi">lukea（読む）</td><td class="fi">lukenut</td></tr>
+              <tr><td class="fi">tulla（来る）</td><td class="fi">tullut</td></tr>
+              <tr><td class="fi">syödä（食べる）</td><td class="fi">syönyt</td></tr>
+              <tr><td class="fi">käydä（行く・訪れる）</td><td class="fi">käynyt</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Olen käynyt Helsingissä.</div>
+            <div class="ex-jp">ヘルシンキに行ったことがある。</div>
+          </div>
+          <div class="point">過去分詞も母音調和（§6）に従い、<em>-nut</em> と <em>-nyt</em> を使い分ける。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 6 母音調和・子音階程交替 -->
+    <section class="grammar-section" id="sointu">
+      <div class="section-heading">
+        <div class="section-num">6</div>
+        <h2>母音調和と子音階程交替<span class="section-fi">Vokaalisointu ja astevaihtelu</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">母音調和 <span class="tag">vokaalisointu</span></div>
+        <div class="rule-body">
+          <p>1つの単語の中で、後ろ寄りの母音と前寄りの母音は混ざらない。語尾もそれに合わせて選ぶ。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>種類</th><th>母音</th><th>語尾の形</th><th>例</th></tr>
+              <tr><td>後舌母音</td><td class="fi">a, o, u</td><td class="fi">-ssa, -lla, -a</td><td><span class="fi">talossa</span>（家の中で）</td></tr>
+              <tr><td>前舌母音</td><td class="fi">ä, ö, y</td><td class="fi">-ssä, -llä, -ä</td><td><span class="fi">kylässä</span>（村で）</td></tr>
+              <tr><td>中立母音</td><td class="fi">e, i</td><td>どちらの語尾にも合う</td><td>—</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Asun kylässä.</div>
+            <div class="ex-jp">私は村に住んでいる。</div>
+          </div>
+          <div class="point">複合語は語尾を最後の部分に合わせる。<em>sarjakuva → sarjakuvassa</em>（漫画の中で）</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">子音階程交替 <span class="tag">astevaihtelu</span></div>
+        <div class="rule-body">
+          <p>語尾がつくと、語の中の子音（k, p, t など）が「強い形」から「弱い形」に変わることがある。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>強い形 → 弱い形</th><th>例（辞書形 → 変化形）</th></tr>
+              <tr><td class="fi">kk → k</td><td><span class="fi">kukka → kukan</span>（花の）</td></tr>
+              <tr><td class="fi">pp → p</td><td><span class="fi">kauppa → kaupan</span>（店の）</td></tr>
+              <tr><td class="fi">tt → t</td><td><span class="fi">katto → katon</span>（屋根の）</td></tr>
+              <tr><td class="fi">k → （消える）</td><td><span class="fi">lukea → luen</span>（読む → 私は読む）</td></tr>
+              <tr><td class="fi">p → v</td><td><span class="fi">leipä → leivän</span>（パンの）</td></tr>
+              <tr><td class="fi">t → d</td><td><span class="fi">katu → kadun</span>（道の）</td></tr>
+              <tr><td class="fi">nk → ng</td><td><span class="fi">kenkä → kengän</span>（靴の）</td></tr>
+              <tr><td class="fi">mp → mm</td><td><span class="fi">lampi → lammen</span>（池の）</td></tr>
+              <tr><td class="fi">nt → nn</td><td><span class="fi">ranta → rannan</span>（浜辺の）</td></tr>
+            </table>
+          </div>
+          <div class="point">すべての語に起こるわけではない（<em>kirja → kirjan</em> は変わらない）。辞書形と変化形をセットで覚えるのが近道。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- § 7 疑問文・所有表現 -->
+    <section class="grammar-section" id="kysymys">
+      <div class="section-heading">
+        <div class="section-num">7</div>
+        <h2>疑問文と「持つ」の表現<span class="section-fi">Kysymyslause ja omistaminen</span></h2>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">疑問文：-ko / -kö と疑問詞 <span class="tag">kysymyslause</span></div>
+        <div class="rule-body">
+          <p>「はい・いいえ」で答える疑問文は、文頭の語に <em>-ko / -kö</em> をつける。</p>
+          <div class="example">
+            <div class="ex-fi">Puhutko suomea?</div>
+            <div class="ex-jp">あなたはフィンランド語を話しますか。</div>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Onko tämä sarjakuva?</div>
+            <div class="ex-jp">これは漫画ですか。</div>
+          </div>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>疑問詞</th><th>意味</th><th>疑問詞</th><th>意味</th></tr>
+              <tr><td class="fi">mikä</td><td>何</td><td class="fi">milloin</td><td>いつ</td></tr>
+              <tr><td class="fi">kuka</td><td>誰</td><td class="fi">miksi</td><td>なぜ</td></tr>
+              <tr><td class="fi">missä</td><td>どこで</td><td class="fi">miten</td><td>どのように</td></tr>
+              <tr><td class="fi">mistä</td><td>どこから</td><td class="fi">mihin</td><td>どこへ</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Missä sinä asut? — Mitä sinä luet?</div>
+            <div class="ex-jp">あなたはどこに住んでいるの？ ― 何を読んでいるの？</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-title">「持っている」は Minulla on 〜 <span class="tag">omistaminen</span></div>
+        <div class="rule-body">
+          <p>フィンランド語には「持つ」にあたる動詞がない。「人＋接格（-lla / -llä）＋ <em>on</em> ＋ 持ち物」で「〜がある（いる）」と言う。</p>
+          <div class="table-scroll">
+            <table class="conj-table">
+              <tr><th>人称</th><th>接格</th><th>意味</th></tr>
+              <tr><td>minä</td><td class="fi">minulla on</td><td>私は持っている</td></tr>
+              <tr><td>sinä</td><td class="fi">sinulla on</td><td>あなたは持っている</td></tr>
+              <tr><td>hän</td><td class="fi">hänellä on</td><td>彼（彼女）は持っている</td></tr>
+              <tr><td>me</td><td class="fi">meillä on</td><td>私たちは持っている</td></tr>
+              <tr><td>te</td><td class="fi">teillä on</td><td>あなたたちは持っている</td></tr>
+              <tr><td>he</td><td class="fi">heillä on</td><td>彼らは持っている</td></tr>
+            </table>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Minulla on kissa.</div>
+            <div class="ex-jp">私には猫がいる。</div>
+          </div>
+          <div class="example">
+            <div class="ex-fi">Minulla ei ole kissaa.</div>
+            <div class="ex-jp">私には猫がいない。</div>
+          </div>
+          <div class="point">否定は <em>ei ole</em> ＋ 分格。持ち物が分格（<em>kissaa</em>）になる点に注意。</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 新しいセクションはここに追加 -->
+
+  </div><!-- /main-col -->
+
+  <!-- ── 目次（右）── -->
+  <aside class="toc">
+    <div class="toc-inner">
+      <h3>📂 目次</h3>
+      <a href="#preesens">現在形</a>
+      <a href="#kieltolause">否定文</a>
+      <a href="#sijamuodot">格変化</a>
+      <a href="#partitiivi">分格</a>
+      <a href="#imperfekti">過去形・現在完了</a>
+      <a href="#sointu">母音調和・子音階程交替</a>
+      <a href="#kysymys">疑問文・「持つ」</a>
+    </div>
+  </aside>
+
+</div><!-- /layout -->
+
+<div class="stripe-bar"></div>
+
+<footer>
+  <div class="footer-pattern">❄ ✦ ❄ ✦ ❄</div>
+  <p>© 2026 Pohjoinen Manga · Kaikki oikeudet pidätetään</p>
+  <p style="margin-top:0.4rem;"><a href="index.html">Etusivu</a> · <a href="translation.html">Käännökset</a> · <a href="contact.html">Yhteystiedot</a></p>
+</footer>
+
+</body>
+</html>
